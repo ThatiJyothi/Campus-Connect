@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}My Projects - Campus Connect{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card glass-card shadow p-4">
+            <h4 class="mb-4">Add Project</h4>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Project Title</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Project Link (Optional)</label>
+                    <input type="url" name="link" class="form-control" placeholder="https://github.com/...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Project Image (Optional)</label>
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add Project</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card glass-card shadow p-4">
+            <h4 class="mb-4">My Projects</h4>
+            {% if projects %}
+            <div class="row">
+                {% for project in projects %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" class="card-img-top"
+                            style="height: 150px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ project.title }}</h5>
+                            <p class="card-text text-muted small">{{ project.description|truncatewords:20 }}</p>
+                            {% if project.link %}
+                            <a href="{{ project.link }}" target="_blank" class="btn btn-sm btn-outline-primary">View
+                                Project</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-center text-muted py-5">No projects added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
